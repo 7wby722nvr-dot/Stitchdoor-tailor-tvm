@@ -126,19 +126,14 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 
 /* about page v2 */
-.ab-hero{position:relative;overflow:hidden}
-.ab-hero .copy{position:relative;z-index:2}
-.ab-hero .ab-art{position:relative;z-index:0}
-.thr{position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none;overflow:visible}
-.thr-back{z-index:1}.thr-front{z-index:3}
-.ab-hero h1 .o{display:inline-block;line-height:1}
 
 .ab-hero{background:linear-gradient(180deg,#FFF1B8 0%,var(--bg) 100%)}
 .ab-hero .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:40px;padding-top:48px;padding-bottom:56px}
 .ab-hero .copy{flex:1 1 380px;min-width:0;display:flex;flex-direction:column;gap:20px}
 .ab-hero h1{font-size:clamp(36px,6vw,60px);line-height:1.04;letter-spacing:-.02em}
 .ab-hero h1 .hl{color:var(--accent);position:relative;display:inline-block;padding-bottom:6px}
-.ab-hero h1 .hl::after{content:"";position:absolute;left:0;right:0;bottom:-2px;height:0;border-bottom:4px dashed #F08FAE;transform-origin:left center}
+.ab-hero h1 .hl::after{content:"";position:absolute;left:0;right:0;bottom:-2px;height:4px;background:repeating-linear-gradient(90deg,#F08FAE 0 10px,transparent 10px 17px);border-radius:2px}
+.ab-hero h1 .hl::before{content:"";position:absolute;left:0;bottom:-6px;width:3px;height:22px;border-radius:2px;background:linear-gradient(#9AA3C7,#1C2140);opacity:0;pointer-events:none}
 .ab-hero h1 .w{display:inline-block}
 @media (prefers-reduced-motion:no-preference){
 .ab-hero h1 .w{opacity:0;transform:translateY(22px);animation:wordin .6s cubic-bezier(.2,.8,.2,1) forwards}
@@ -148,8 +143,12 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;
 .ab-hero h1 .hl .w:nth-of-type(2){animation-delay:.8s}
 .ab-hero h1 .hl .w:nth-of-type(3){animation-delay:1s}
 @keyframes wordin{to{opacity:1;transform:none}}
-.ab-hero h1 .hl::after{transform:scaleX(0);animation:sew 1s ease-out 1.5s forwards}
-@keyframes sew{to{transform:scaleX(1)}}
+.ab-hero h1 .hl::after{clip-path:inset(0 100% 0 0);animation:sew 1.8s steps(18,end) 1.4s forwards}
+@keyframes sew{to{clip-path:inset(0 0 0 0)}}
+.ab-hero h1 .hl::before{animation:needle 1.8s steps(18,end) 1.4s forwards,bob .1s linear 1.4s 18,needleout .3s ease 3.2s forwards}
+@keyframes needle{0%{left:0;opacity:1}100%{left:100%;opacity:1}}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
+@keyframes needleout{to{opacity:0}}
 .ab-hero .lead,.ab-hero .actions{opacity:0;animation:fadeup .7s ease-out forwards}
 .ab-hero .lead{animation-delay:1.9s}.ab-hero .actions{animation-delay:2.2s}
 @keyframes fadeup{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
@@ -217,20 +216,18 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;
 </header>
 
 <main>
-<section class="ab-hero" id="abhero">
-  <svg class="thr thr-back" aria-hidden="true"><path class="tpath" fill="none" stroke="#F08FAE" stroke-width="3" stroke-linecap="round"/><g class="tspool"></g></svg>
-  <svg class="thr thr-front" aria-hidden="true"><defs><clipPath id="oclip"></clipPath></defs><path class="tpath" fill="none" stroke="#F08FAE" stroke-width="3" stroke-linecap="round" clip-path="url(#oclip)"/><g class="tneedle" opacity="0"><path d="M-16 0h24" stroke="#1C2140" stroke-width="3" stroke-linecap="round"/><ellipse cx="-12" cy="0" rx="3.2" ry="1.5" fill="none" stroke="#1C2140" stroke-width="1.6"/></g><circle class="tknot" r="4" fill="#F08FAE" opacity="0"/></svg>
+<section class="ab-hero">
   <div class="wrap">
     <div class="copy">
       <div class="eyebrow">About StitchDoor</div>
-      <h1 class="wordsin" aria-label="Your tailor, at your door."><span class="w" aria-hidden="true">Y<span class="o">o</span>ur</span> <span class="w" aria-hidden="true">tail<span class="o">o</span>r,</span> <span class="hl" aria-hidden="true"><span class="w">at</span> <span class="w">y<span class="o">o</span>ur</span> <span class="w">d<span class="o">o</span><span class="o">o</span>r.</span></span></h1>
+      <h1 class="wordsin" aria-label="Your tailor, at your door."><span class="w" aria-hidden="true">Your</span> <span class="w" aria-hidden="true">tailor,</span> <span class="hl" aria-hidden="true"><span class="w">at</span> <span class="w">your</span> <span class="w">door.</span></span></h1>
       <p class="lead">We pick up your fabric, stitch it with care, and bring it back in 2 days. All in Trivandrum.</p>
       <div class="actions">
         <a class="btn" href="./#request">Send a request</a>
         <a class="btn ghost" href="https://wa.me/919947828994?text=Hi%2C%20I%20want%20to%20book%20a%20pickup">Chat on WhatsApp</a>
       </div>
     </div>
-    <div class="ab-art"><svg class="art2" viewBox="66 34 360 330" role="img" aria-label="Illustration: a soft arched door with a pink blouse swaying on a hanger, a needle stitching a thread towards it, and twinkling sparkles">
+    <div class="ab-art"><svg class="art2" viewBox="66 34 360 330" role="img" aria-label="Illustration: a soft arched door with a pink blouse swaying on a hanger and twinkling sparkles">
   <defs>
     <linearGradient id="dg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#FFF6F9"/></linearGradient>
   </defs>
@@ -315,76 +312,5 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;
     <span><a href="./">Home</a> &middot; Call: <a href="tel:+919947828994">+91 99478 28994</a> &middot; WhatsApp: <a href="https://wa.me/919947828994">+91 99478 28994</a></span>
   </div>
 </footer>
-<script>
-(function(){
-  var hero=document.getElementById('abhero'); if(!hero) return;
-  var back=hero.querySelector('.thr-back'), front=hero.querySelector('.thr-front');
-  var paths=hero.querySelectorAll('.tpath'), clip=document.getElementById('oclip');
-  var needle=front.querySelector('.tneedle'), knot=front.querySelector('.tknot'), spool=back.querySelector('.tspool');
-  var os=hero.querySelectorAll('h1 .o'), blouse=document.getElementById('blouse');
-  var NS='http://www.w3.org/2000/svg';
-  var reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var done=false, L=0;
-  function cr(pts){ // Catmull-Rom -> cubic bezier
-    var d='M'+pts[0][0].toFixed(1)+' '+pts[0][1].toFixed(1);
-    for(var i=0;i<pts.length-1;i++){
-      var p0=pts[i-1]||pts[i],p1=pts[i],p2=pts[i+1],p3=pts[i+2]||p2;
-      var c1=[p1[0]+(p2[0]-p0[0])/6,p1[1]+(p2[1]-p0[1])/6],c2=[p2[0]-(p3[0]-p1[0])/6,p2[1]-(p3[1]-p1[1])/6];
-      d+=' C'+c1[0].toFixed(1)+' '+c1[1].toFixed(1)+' '+c2[0].toFixed(1)+' '+c2[1].toFixed(1)+' '+p2[0].toFixed(1)+' '+p2[1].toFixed(1);
-    }
-    return d;
-  }
-  function build(){
-    var H=hero.getBoundingClientRect();
-    var pts=[], rects='';
-    var first=os[0].getBoundingClientRect();
-    var sx=Math.max(20,Math.min(60,first.left-H.left-40)), sy=Math.max(18,first.top-H.top-70);
-    pts.push([sx,sy]);
-    for(var i=0;i<os.length;i++){
-      var r=os[i].getBoundingClientRect(), w=r.width, h=r.height;
-      var cx=r.left-H.left+w/2, cy=r.top-H.top+h*0.58;
-      pts.push([cx-w*0.95,cy+h*0.06]); pts.push([cx,cy]); pts.push([cx+w*0.95,cy-h*0.06]);
-      rects+='<rect x="'+(r.left-H.left-4).toFixed(1)+'" y="'+(r.top-H.top+h*0.15).toFixed(1)+'" width="'+(w*0.34+4).toFixed(1)+'" height="'+(h*0.75).toFixed(1)+'"/>';
-    }
-    var b=blouse.getBoundingClientRect();
-    var ex=b.left-H.left+b.width*0.5, ey=b.top-H.top+b.height*0.16;
-    var last=pts[pts.length-1];
-    if(ey>last[1]+150){ // picture is below the text (phones): run down the right edge
-      var rx=H.width-14;
-      pts.push([rx,last[1]+30]); pts.push([rx,ey-40]); pts.push([ex+(rx-ex)*0.45,ey-30]);
-    } else {
-      pts.push([(last[0]+ex)/2,Math.max(last[1],ey)+60]);
-    }
-    pts.push([ex,ey]);
-    var d=cr(pts);
-    paths[0].setAttribute('d',d); paths[1].setAttribute('d',d);
-    clip.innerHTML=rects;
-    spool.innerHTML='<g transform="translate('+(sx-2)+' '+(sy-14)+')"><rect x="-12" y="0" width="24" height="6" rx="3" fill="#3347C9"/><rect x="-9" y="6" width="18" height="18" fill="#F9C9D7"/><rect x="-12" y="24" width="24" height="6" rx="3" fill="#3347C9"/></g>';
-    knot.setAttribute('cx',ex); knot.setAttribute('cy',ey);
-    L=paths[0].getTotalLength();
-  }
-  function setP(p){
-    var off=L*(1-p);
-    for(var i=0;i<2;i++){paths[i].style.strokeDasharray=L;paths[i].style.strokeDashoffset=off;}
-    if(p>0&&p<1){
-      var pt=paths[0].getPointAtLength(L*p), pt2=paths[0].getPointAtLength(Math.max(0,L*p-2));
-      var a=Math.atan2(pt.y-pt2.y,pt.x-pt2.x)*180/Math.PI;
-      needle.setAttribute('transform','translate('+pt.x.toFixed(1)+' '+pt.y.toFixed(1)+') rotate('+a.toFixed(1)+')');
-      needle.setAttribute('opacity','1');
-    } else needle.setAttribute('opacity','0');
-    knot.setAttribute('opacity',p>=1?'1':'0');
-  }
-  function run(){
-    build();
-    if(reduce){setP(1);done=true;return;}
-    var t0=null, D=3200;
-    function step(ts){ if(!t0)t0=ts; var x=Math.min(1,(ts-t0)/D); var e=x<.5?2*x*x:1-Math.pow(-2*x+2,2)/2; setP(e); if(x<1)requestAnimationFrame(step); else done=true; }
-    setP(0); requestAnimationFrame(step);
-  }
-  function start(){ setTimeout(run, reduce?0:1700); }
-  if(document.fonts&&document.fonts.ready){document.fonts.ready.then(start);} else window.addEventListener('load',start);
-  var rt; window.addEventListener('resize',function(){clearTimeout(rt);rt=setTimeout(function(){ if(done){build();setP(1);} },150);});
-})();
-</script>
 </body>
 </html>
