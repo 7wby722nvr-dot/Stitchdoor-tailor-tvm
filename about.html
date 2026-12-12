@@ -124,6 +124,36 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;
 @media (max-width:480px){.facts div{padding:16px 18px}.form{padding:22px}}
 @media (max-width:520px){nav.wrap{row-gap:8px}.navbtns{width:100%;justify-content:space-between;gap:6px}.navmenu{margin-right:0}.navlink{padding:0 8px}.navbtns .btn.small{padding:0 14px}.navbtns .callbtn svg{margin-right:0!important}.navbtns .callbtn .cl{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+/* about page v2 */
+.ab-hero{background:linear-gradient(180deg,#FFF1B8 0%,var(--bg) 100%)}
+.ab-hero .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:40px;padding-top:48px;padding-bottom:56px}
+.ab-hero .copy{flex:1 1 380px;min-width:0;display:flex;flex-direction:column;gap:20px}
+.ab-hero h1{font-size:clamp(36px,6vw,60px);line-height:1.04;letter-spacing:-.02em}
+.ab-hero h1 span{color:var(--accent)}
+.ab-hero .lead{font-size:19px;color:var(--soft);max-width:460px}
+.ab-art{flex:1 1 360px;min-width:0;display:flex;justify-content:center}
+.ab-art svg{width:100%;max-width:480px;height:auto;display:block}
+.ab-cards .wrap{padding-top:16px;padding-bottom:64px}
+.ab-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
+.ab-card{background:#fff;border-radius:20px;padding:26px 22px;display:flex;flex-direction:column;gap:10px;box-shadow:0 1px 0 var(--line),0 10px 30px -18px rgba(28,33,64,.35);transition:transform .2s}
+.ab-card:hover{transform:translateY(-4px)}
+.ab-ic{width:56px;height:56px;border-radius:16px;display:flex;align-items:center;justify-content:center;background:var(--sage)}
+.ab-ic svg{width:30px;height:30px}
+.ab-k{font-size:12px;font-weight:600;letter-spacing:.14em;color:var(--accent)}
+.ab-card h3{font-size:21px;font-weight:600;line-height:1.2}
+.ab-card p{color:var(--soft);font-size:15px}
+.ab-band{background:var(--sage)}
+.ab-band .wrap{padding-top:56px;padding-bottom:56px;display:flex;flex-direction:column;align-items:center;gap:22px;text-align:center}
+.ab-band h2{font-size:clamp(26px,4vw,34px);font-weight:600}
+.chips{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;list-style:none;margin:0;padding:0}
+.chips li{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 18px;background:#fff;border-radius:999px;font-weight:500;box-shadow:0 1px 0 var(--line)}
+.chips li i{width:8px;height:8px;border-radius:50%;background:var(--gold);display:inline-block}
+.chips.blue li i{background:var(--accent)}
+.ab-band.white{background:var(--bg)}
+@media (max-width:900px){.ab-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:520px){.ab-grid{gap:12px}.ab-card{padding:18px 16px;gap:8px}.ab-card h3{font-size:17px}.ab-card p{font-size:14px}.ab-ic{width:44px;height:44px;border-radius:12px}.ab-ic svg{width:24px;height:24px}.ab-hero .wrap{padding-top:32px}}
+@media (prefers-reduced-motion:no-preference){.float{animation:fl 5s ease-in-out infinite}.float2{animation:fl 6s ease-in-out infinite reverse}@keyframes fl{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}}
 </style>
 </head>
 <body>
@@ -144,90 +174,95 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;
 </header>
 
 <main>
-<section class="hero">
+<section class="ab-hero">
   <div class="wrap">
     <div class="copy">
       <div class="eyebrow">About StitchDoor</div>
-      <h1>Tailoring that comes to your door.</h1>
-      <p class="lead">StitchDoor is a doorstep tailoring service in Thiruvananthapuram. We collect your fabric from home, stitch it with care, and bring it back finished in 2 days.</p>
+      <h1>Your tailor, <span>at your door.</span></h1>
+      <p class="lead">We pick up your fabric, stitch it with care, and bring it back in 2 days. All in Trivandrum.</p>
       <div class="actions">
         <a class="btn" href="./#request">Send a request</a>
         <a class="btn ghost" href="https://wa.me/919947828994?text=Hi%2C%20I%20want%20to%20book%20a%20pickup">Chat on WhatsApp</a>
       </div>
     </div>
-    <dl class="facts">
-      <div><dt>Who</dt><dd>A local Trivandrum team</dd></div>
-      <div><dt>What</dt><dd>Ladies&rsquo; stitching &amp; alterations</dd></div>
-      <div><dt>Why</dt><dd>No shop visits, no waiting</dd></div>
-      <div><dt>When</dt><dd>Ready in 2 days</dd></div>
-    </dl>
+    <div class="ab-art"><svg viewBox="0 0 480 400" role="img" aria-label="Illustration: an open door with a stitched blouse on a hanger, a sewing machine, thread and a measuring tape">
+  <circle cx="250" cy="200" r="170" fill="#FFE58A"/>
+  <circle cx="250" cy="200" r="128" fill="#FFF4C7"/>
+  <rect x="40" y="338" width="400" height="10" rx="5" fill="#F5D76E"/>
+  <!-- door -->
+  <path d="M150 340V170a80 80 0 0 1 160 0v170z" fill="#3347C9"/>
+  <path d="M166 340V174a64 64 0 0 1 128 0v166z" fill="#fff"/>
+  <path d="M230 112v226" stroke="#3347C9" stroke-width="5" stroke-dasharray="10 10" stroke-linecap="round"/>
+  <circle cx="270" cy="262" r="7" fill="#B9A6F0"/>
+  <!-- hanger + blouse -->
+  <g class="float">
+    <path d="M230 150c0-10 12-10 12-2" fill="none" stroke="#1C2140" stroke-width="4" stroke-linecap="round"/>
+    <path d="M236 158l-44 24h88z" fill="none" stroke="#1C2140" stroke-width="4" stroke-linejoin="round"/>
+    <path d="M208 180l-34 8-26 30 18 12 20-18 2 64h84l2-64 20 18 18-12-26-30-34-8c-6 14-38 14-44 0z" fill="#B9A6F0" stroke="#3347C9" stroke-width="4" stroke-linejoin="round"/>
+    <path d="M190 262h84" stroke="#3347C9" stroke-width="4" stroke-dasharray="6 6"/>
+  </g>
+  <!-- sewing machine -->
+  <g transform="translate(318 250)">
+    <rect x="0" y="62" width="130" height="26" rx="8" fill="#1C2140"/>
+    <rect x="92" y="0" width="30" height="66" rx="10" fill="#3347C9"/>
+    <rect x="10" y="0" width="112" height="30" rx="12" fill="#3347C9"/>
+    <rect x="22" y="28" width="6" height="26" fill="#1C2140"/>
+    <rect x="14" y="52" width="22" height="6" rx="3" fill="#1C2140"/>
+    <circle cx="132" cy="22" r="16" fill="#FFE58A" stroke="#1C2140" stroke-width="4"/>
+    <circle cx="60" cy="-8" r="9" fill="#F5D76E" stroke="#1C2140" stroke-width="3"/>
+  </g>
+  <!-- thread spool -->
+  <g class="float2"><g transform="translate(70 254)">
+    <rect x="0" y="0" width="52" height="12" rx="4" fill="#9F8DE6"/>
+    <rect x="6" y="12" width="40" height="52" fill="#3347C9"/>
+    <path d="M6 22h40M6 32h40M6 42h40M6 52h40" stroke="#6D7FE0" stroke-width="3"/>
+    <rect x="0" y="64" width="52" height="12" rx="4" fill="#9F8DE6"/>
+    <path d="M46 30c30 10 40 40 70 46" fill="none" stroke="#3347C9" stroke-width="3" stroke-linecap="round"/>
+  </g></g>
+  <!-- measuring tape -->
+  <g transform="translate(60 112) rotate(-12)">
+    <rect x="0" y="0" width="120" height="22" rx="4" fill="#F5D76E" stroke="#1C2140" stroke-width="3"/>
+    <path d="M12 0v8M24 0v12M36 0v8M48 0v12M60 0v8M72 0v12M84 0v8M96 0v12M108 0v8" stroke="#1C2140" stroke-width="2.5"/>
+  </g>
+  <!-- sparkles -->
+  <path d="M392 96l6 14 14 6-14 6-6 14-6-14-14-6 14-6z" fill="#3347C9"/>
+  <path d="M120 60l4 9 9 4-9 4-4 9-4-9-9-4 9-4z" fill="#F5D76E"/>
+  <circle cx="420" cy="190" r="6" fill="#B9A6F0"/>
+  <circle cx="96" cy="200" r="5" fill="#3347C9"/>
+</svg></div>
   </div>
 </section>
-<section class="sec" aria-labelledby="who-h">
+
+<section class="ab-cards" aria-label="Who, what, why and when">
   <div class="wrap">
-    <div class="side"><h2 id="who-h">Who we are</h2></div>
-    <div class="main">
-      <p>We are a small Trivandrum team: tailors who specialise in ladies&rsquo; wear, and our own pickup and delivery staff who come to your home.</p>
-      <p>Every order is handled by people from the city, so you always know who is collecting your fabric and who to message about it.</p>
+    <div class="ab-grid">
+      <div class="ab-card"><div class="ab-ic"><svg viewBox="0 0 24 24" fill="none" stroke="#3347C9" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.2"/><path d="M3.5 19a5.5 5.5 0 0 1 11 0"/><circle cx="17" cy="9" r="2.6"/><path d="M15.5 14.2A4.5 4.5 0 0 1 21 18.5"/></svg></div><div class="ab-k">WHO</div><h3>A local team</h3><p>Ladies&rsquo; wear tailors and our own pickup staff.</p></div>
+      <div class="ab-card"><div class="ab-ic"><svg viewBox="0 0 24 24" fill="none" stroke="#3347C9" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 20 19 5"/><circle cx="19.5" cy="4.5" r="1.4"/><path d="M5 14c-2 1-2 4 0 5s5-1 6-3"/></svg></div><div class="ab-k">WHAT</div><h3>Stitching &amp; alterations</h3><p>Blouses, churidars, kurtis, kurtas and more.</p></div>
+      <div class="ab-card"><div class="ab-ic"><svg viewBox="0 0 24 24" fill="none" stroke="#3347C9" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11 12 4l9 7"/><path d="M5 10v10h14V10"/><path d="M12 17s-3-1.8-3-3.6A1.6 1.6 0 0 1 12 12.6a1.6 1.6 0 0 1 3 .8C15 15.2 12 17 12 17z"/></svg></div><div class="ab-k">WHY</div><h3>No tailor trips</h3><p>Price agreed first. Free fit fix within 7 days.</p></div>
+      <div class="ab-card"><div class="ab-ic"><svg viewBox="0 0 24 24" fill="none" stroke="#3347C9" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg></div><div class="ab-k">WHEN</div><h3>Ready in 2 days</h3><p>From pickup to your door.</p></div>
     </div>
   </div>
 </section>
-<section class="sec alt" aria-labelledby="what-h">
+
+<section class="ab-band" aria-labelledby="stitch-h">
   <div class="wrap">
-    <div class="side"><h2 id="what-h">What we do</h2></div>
-    <div class="main">
-      <p>We stitch and alter everyday and occasion wear, and handle everything in between: pickup, measuring, stitching, finishing and delivery.</p>
-      <ul class="about-list">
-        <li>Blouse stitching: simple, lined and designer blouses</li>
-        <li>Churidar, salwar, kurti and kurta stitching</li>
-        <li>Alterations, plus saree fall and pico</li>
-        <li>Home measurement, or we copy a piece that already fits you well</li>
-      </ul>
-    </div>
+    <h2 id="stitch-h">What we stitch</h2>
+    <ul class="chips blue">
+      <li><i></i>Blouses</li><li><i></i>Designer blouses</li><li><i></i>Churidars</li><li><i></i>Salwars</li><li><i></i>Kurtis &amp; kurtas</li><li><i></i>Alterations</li><li><i></i>Saree fall &amp; pico</li>
+    </ul>
   </div>
 </section>
-<section class="sec" aria-labelledby="why-h">
+
+<section class="ab-band white" aria-labelledby="where-h">
   <div class="wrap">
-    <div class="side"><h2 id="why-h">Why StitchDoor</h2></div>
-    <div class="main">
-      <p>Getting something stitched usually means a trip to the tailor, another for a trial, and another to collect, often to find it is not ready yet.</p>
-      <p>We started StitchDoor to remove those trips. You agree the price on WhatsApp before we pick anything up, we come to you, and your outfit comes back on time. If the fit is not right, we fix it free within 7 days of delivery.</p>
-    </div>
+    <h2 id="where-h">Where we come to you</h2>
+    <ul class="chips">
+      <li><i></i>Pattom</li><li><i></i>Kowdiar</li><li><i></i>Vazhuthacaud</li><li><i></i>Sasthamangalam</li><li><i></i>Kazhakkoottam</li><li><i></i>Technopark</li>
+    </ul>
+    <p style="color:var(--soft)">Elsewhere in Trivandrum? Just ask.</p>
   </div>
 </section>
-<section class="sec alt" aria-labelledby="when-h">
-  <div class="wrap">
-    <div class="side"><h2 id="when-h">When</h2></div>
-    <div class="main">
-      <p><strong>2 days</strong> from pickup to your door for regular orders.</p>
-      <p>Pickup is booked on WhatsApp at a time that suits you. For weddings, festivals like Onam, or larger orders, message us a few days early so we can keep your date.</p>
-    </div>
-  </div>
-</section>
-<section class="sec" aria-labelledby="where-h">
-  <div class="wrap">
-    <div class="side"><h2 id="where-h">Where</h2></div>
-    <div class="main">
-      <p>We pick up and deliver across Trivandrum city, including:</p>
-      <ul class="areas" style="margin-top:16px">
-        <li>Pattom</li><li>Kowdiar</li><li>Vazhuthacaud</li><li>Sasthamangalam</li><li>Kazhakkoottam</li><li>Technopark</li>
-      </ul>
-      <p style="margin-top:16px">Not on the list? Just tell us and we will do the necessary.</p>
-    </div>
-  </div>
-</section>
-<section class="sec alt" aria-labelledby="how-h">
-  <div class="wrap">
-    <div class="side"><h2 id="how-h">How it works</h2></div>
-    <div class="main">
-      <ol class="about-list">
-        <li>Send your request and a photo of the style on WhatsApp. We reply with the price.</li>
-        <li>We pick up the fabric and take your measurements.</li>
-        <li>Your outfit is stitched, pressed and delivered in 2 days. Pay by UPI or cash on delivery.</li>
-      </ol>
-    </div>
-  </div>
-</section>
+
 <section class="cta">
   <div class="wrap">
     <div class="t">
