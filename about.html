@@ -222,7 +222,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;
 
 <main>
 <section class="ab-hero" id="abhero">
-  <svg class="stitch-ov" aria-hidden="true"><defs><mask id="stmask" maskUnits="userSpaceOnUse"><path class="st-reveal" fill="none" stroke="#fff" stroke-width="14" stroke-linecap="butt"/></mask></defs><path class="st-lead" fill="none" stroke="#F08FAE" stroke-width="2.5" stroke-linecap="round" opacity="0"/><g class="st-spool" opacity="0"><rect x="-10" y="-14" width="20" height="5" rx="2.5" fill="#3347C9"/><rect x="-7.5" y="-9" width="15" height="18" fill="#F9C9D7"/><path d="M-7.5 -4h15M-7.5 1h15M-7.5 6h15" stroke="#F4A7BE" stroke-width="1.6"/><rect x="-10" y="9" width="20" height="5" rx="2.5" fill="#3347C9"/></g><path class="st-line" fill="none" stroke="#F08FAE" stroke-width="4" stroke-dasharray="10 7" stroke-linecap="butt" mask="url(#stmask)"/><circle class="st-knot" r="4.5" fill="#F08FAE" opacity="0"/><g class="st-needle" opacity="0"><rect x="-1.5" y="-20" width="3" height="24" rx="1.5" fill="#1C2140"/><ellipse cx="0" cy="-15" rx="1" ry="3" fill="#FFFCEB"/></g></svg>
+  <svg class="stitch-ov" aria-hidden="true"><defs><mask id="stmask" maskUnits="userSpaceOnUse"><path class="st-reveal" fill="none" stroke="#fff" stroke-width="14" stroke-linecap="butt"/></mask></defs><path class="st-line" fill="none" stroke="#F08FAE" stroke-width="4" stroke-dasharray="10 7" stroke-linecap="butt" mask="url(#stmask)"/><circle class="st-knot" r="4.5" fill="#F08FAE" opacity="0"/><g class="st-needle" opacity="0"><rect x="-1.5" y="-20" width="3" height="24" rx="1.5" fill="#1C2140"/><ellipse cx="0" cy="-15" rx="1" ry="3" fill="#FFFCEB"/></g></svg>
   <div class="wrap">
     <div class="copy">
       <div class="eyebrow">About StitchDoor</div>
@@ -322,7 +322,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;
 (function(){
   var hero=document.getElementById('abhero'); if(!hero||!window.requestAnimationFrame) return;
   var hl=hero.querySelector('h1 .hl'), blouse=document.getElementById('blouse');
-  var lead=hero.querySelector('.st-lead'), spool=hero.querySelector('.st-spool'), line=hero.querySelector('.st-line'), rev=hero.querySelector('.st-reveal'), needle=hero.querySelector('.st-needle'), knot=hero.querySelector('.st-knot');
+  var line=hero.querySelector('.st-line'), rev=hero.querySelector('.st-reveal'), needle=hero.querySelector('.st-needle'), knot=hero.querySelector('.st-knot');
   var reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
   var L=0, done=false, wide=false;
   function build(){
@@ -336,16 +336,12 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;
       d+=' C'+mx.toFixed(1)+' '+y.toFixed(1)+' '+(mx).toFixed(1)+' '+ey.toFixed(1)+' '+ex.toFixed(1)+' '+ey.toFixed(1);
       knot.setAttribute('cx',ex.toFixed(1)); knot.setAttribute('cy',ey.toFixed(1));
     }
-    var tight=(x0-34)<12, sc=tight?0.65:1;
-    var sx=tight?Math.max(8,x0-15):x0-34, sy=tight?y-7:y-16;
-    spool.setAttribute('transform','translate('+sx.toFixed(1)+' '+sy.toFixed(1)+') scale('+sc+')');
-    lead.setAttribute('d','M'+(sx+7*sc).toFixed(1)+' '+(sy+2*sc).toFixed(1)+' Q'+((sx+x0)/2).toFixed(1)+' '+(y+6).toFixed(1)+' '+x0.toFixed(1)+' '+y.toFixed(1));
     line.setAttribute('d',d); rev.setAttribute('d',d);
     L=line.getTotalLength(); rev.style.strokeDasharray=L+' '+L;
   }
   function setP(p,t){
     var len=Math.floor(L*p/17)*17; if(p>=1) len=L;           // reveal one stitch at a time
-    rev.style.strokeDashoffset=(L-len); spool.setAttribute('opacity','1'); lead.setAttribute('opacity','1');
+    rev.style.strokeDashoffset=(L-len);
     if(p>0&&p<1){
       var pt=line.getPointAtLength(Math.min(L,len+8));
       var bob=Math.abs(Math.sin(t/45))*7;
