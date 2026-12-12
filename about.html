@@ -151,9 +151,28 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;
 .chips li i{width:8px;height:8px;border-radius:50%;background:var(--gold);display:inline-block}
 .chips.blue li i{background:var(--accent)}
 .ab-band.white{background:var(--bg)}
+.art2 .sway{transform-box:view-box;transform-origin:247px 140px}
+.art2 .tw,.art2 .heart{transform-box:fill-box;transform-origin:center}
+.art2 .halo{transform-box:fill-box;transform-origin:center}
+@media (prefers-reduced-motion:no-preference){
+.art2 .sway{animation:sway 4.5s ease-in-out infinite}
+@keyframes sway{0%,100%{transform:rotate(-4deg)}50%{transform:rotate(4deg)}}
+.art2 .march{animation:march 6s linear infinite}
+@keyframes march{to{stroke-dashoffset:-96}}
+.art2 .thread{stroke-dasharray:220;stroke-dashoffset:220;animation:draw 5s linear infinite}
+@keyframes draw{0%{stroke-dashoffset:220}80%{stroke-dashoffset:0}92%{stroke-dashoffset:0;opacity:1}100%{stroke-dashoffset:0;opacity:0}}
+.art2 .tw{animation:tw 2.8s ease-in-out infinite}
+.art2 .t2{animation-delay:.9s}.art2 .t3{animation-delay:1.8s}
+@keyframes tw{0%,100%{transform:scale(.5);opacity:.35}50%{transform:scale(1.15);opacity:1}}
+.art2 .heart{animation:rise 5s ease-in infinite}
+.art2 .h2{animation-delay:2.5s}
+@keyframes rise{0%{transform:translateY(0) scale(.6);opacity:0}20%{opacity:1}100%{transform:translateY(-70px) scale(1.4);opacity:0}}
+.art2 .halo{animation:breathe 7s ease-in-out infinite}
+@keyframes breathe{0%,100%{transform:scale(1)}50%{transform:scale(1.03)}}
+}
+@media (prefers-reduced-motion:reduce){.art2 .needle{display:none}}
 @media (max-width:900px){.ab-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:520px){.ab-grid{gap:12px}.ab-card{padding:18px 16px;gap:8px}.ab-card h3{font-size:17px}.ab-card p{font-size:14px}.ab-ic{width:44px;height:44px;border-radius:12px}.ab-ic svg{width:24px;height:24px}.ab-hero .wrap{padding-top:32px}}
-@media (prefers-reduced-motion:no-preference){.float{animation:fl 5s ease-in-out infinite}.float2{animation:fl 6s ease-in-out infinite reverse}@keyframes fl{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}}
 </style>
 </head>
 <body>
@@ -185,50 +204,54 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;
         <a class="btn ghost" href="https://wa.me/919947828994?text=Hi%2C%20I%20want%20to%20book%20a%20pickup">Chat on WhatsApp</a>
       </div>
     </div>
-    <div class="ab-art"><svg viewBox="0 0 480 400" role="img" aria-label="Illustration: an open door with a stitched blouse on a hanger, a sewing machine, thread and a measuring tape">
-  <circle cx="250" cy="200" r="170" fill="#FFE58A"/>
-  <circle cx="250" cy="200" r="128" fill="#FFF4C7"/>
-  <rect x="40" y="338" width="400" height="10" rx="5" fill="#F5D76E"/>
-  <!-- door -->
-  <path d="M150 340V170a80 80 0 0 1 160 0v170z" fill="#3347C9"/>
-  <path d="M166 340V174a64 64 0 0 1 128 0v166z" fill="#fff"/>
-  <path d="M230 112v226" stroke="#3347C9" stroke-width="5" stroke-dasharray="10 10" stroke-linecap="round"/>
-  <circle cx="270" cy="262" r="7" fill="#B9A6F0"/>
-  <!-- hanger + blouse -->
-  <g class="float">
-    <path d="M230 150c0-10 12-10 12-2" fill="none" stroke="#1C2140" stroke-width="4" stroke-linecap="round"/>
-    <path d="M236 158l-44 24h88z" fill="none" stroke="#1C2140" stroke-width="4" stroke-linejoin="round"/>
-    <path d="M208 180l-34 8-26 30 18 12 20-18 2 64h84l2-64 20 18 18-12-26-30-34-8c-6 14-38 14-44 0z" fill="#B9A6F0" stroke="#3347C9" stroke-width="4" stroke-linejoin="round"/>
-    <path d="M190 262h84" stroke="#3347C9" stroke-width="4" stroke-dasharray="6 6"/>
+    <div class="ab-art"><svg class="art2" viewBox="66 34 360 330" role="img" aria-label="Illustration: a soft arched door with a pink blouse swaying on a hanger, a needle stitching a thread towards it, and twinkling sparkles">
+  <defs>
+    <linearGradient id="dg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#FFF6F9"/></linearGradient>
+  </defs>
+  <circle class="halo" cx="240" cy="200" r="158" fill="#FFF1B8"/>
+  <circle class="blush" cx="348" cy="112" r="46" fill="#FDE2EA"/>
+  <circle cx="118" cy="300" r="22" fill="#FDE2EA"/>
+  <ellipse cx="240" cy="344" rx="150" ry="10" fill="#F7E3A1"/>
+
+  <!-- arched door -->
+  <path d="M172 340V176a68 68 0 0 1 136 0v164z" fill="url(#dg)" stroke="#3347C9" stroke-width="6" stroke-linejoin="round"/>
+  <path class="march" d="M186 340V178a54 54 0 0 1 108 0v162" fill="none" stroke="#F4A7BE" stroke-width="3" stroke-dasharray="7 9" stroke-linecap="round"/>
+  <circle cx="282" cy="268" r="5" fill="#3347C9"/>
+
+  <!-- hanger + blouse, swaying -->
+  <g class="sway">
+    <path d="M240 142c0-12 14-12 14-3 0 5-6 7-14 12" fill="none" stroke="#1C2140" stroke-width="3.5" stroke-linecap="round"/>
+    <path d="M240 151l-40 22h80z" fill="none" stroke="#1C2140" stroke-width="3.5" stroke-linejoin="round"/>
+    <path d="M222 170l-28 7-20 24 14 10 15-13 1 52h72l1-52 15 13 14-10-20-24-28-7c-6 12-30 12-36 0z" fill="#F9C9D7" stroke="#3347C9" stroke-width="3.5" stroke-linejoin="round"/>
+    <path d="M204 244h72" stroke="#3347C9" stroke-width="3" stroke-dasharray="5 6" stroke-linecap="round"/>
+    <circle cx="240" cy="196" r="3" fill="#fff"/><circle cx="240" cy="210" r="3" fill="#fff"/>
   </g>
-  <!-- sewing machine -->
-  <g transform="translate(318 250)">
-    <rect x="0" y="62" width="130" height="26" rx="8" fill="#1C2140"/>
-    <rect x="92" y="0" width="30" height="66" rx="10" fill="#3347C9"/>
-    <rect x="10" y="0" width="112" height="30" rx="12" fill="#3347C9"/>
-    <rect x="22" y="28" width="6" height="26" fill="#1C2140"/>
-    <rect x="14" y="52" width="22" height="6" rx="3" fill="#1C2140"/>
-    <circle cx="132" cy="22" r="16" fill="#FFE58A" stroke="#1C2140" stroke-width="4"/>
-    <circle cx="60" cy="-8" r="9" fill="#F5D76E" stroke="#1C2140" stroke-width="3"/>
+
+  <!-- thread being stitched -->
+  <path id="tp" d="M110 300 C 140 250, 150 330, 182 300 S 210 260, 214 238" fill="none"/>
+  <path class="thread" d="M110 300 C 140 250, 150 330, 182 300 S 210 260, 214 238" fill="none" stroke="#F08FAE" stroke-width="2.5" stroke-linecap="round"/>
+  <g class="needle">
+    <g>
+      <path d="M-14 0h22" stroke="#1C2140" stroke-width="3" stroke-linecap="round"/>
+      <ellipse cx="-10" cy="0" rx="3" ry="1.4" fill="none" stroke="#1C2140" stroke-width="1.5"/>
+      <animateMotion dur="5s" repeatCount="indefinite" rotate="auto" keyPoints="0;1;1" keyTimes="0;0.8;1" calcMode="linear"><mpath href="#tp"/></animateMotion>
+    </g>
   </g>
-  <!-- thread spool -->
-  <g class="float2"><g transform="translate(70 254)">
-    <rect x="0" y="0" width="52" height="12" rx="4" fill="#9F8DE6"/>
-    <rect x="6" y="12" width="40" height="52" fill="#3347C9"/>
-    <path d="M6 22h40M6 32h40M6 42h40M6 52h40" stroke="#6D7FE0" stroke-width="3"/>
-    <rect x="0" y="64" width="52" height="12" rx="4" fill="#9F8DE6"/>
-    <path d="M46 30c30 10 40 40 70 46" fill="none" stroke="#3347C9" stroke-width="3" stroke-linecap="round"/>
-  </g></g>
-  <!-- measuring tape -->
-  <g transform="translate(60 112) rotate(-12)">
-    <rect x="0" y="0" width="120" height="22" rx="4" fill="#F5D76E" stroke="#1C2140" stroke-width="3"/>
-    <path d="M12 0v8M24 0v12M36 0v8M48 0v12M60 0v8M72 0v12M84 0v8M96 0v12M108 0v8" stroke="#1C2140" stroke-width="2.5"/>
+
+  <!-- spool -->
+  <g transform="translate(96 288)">
+    <rect x="0" y="0" width="30" height="7" rx="3" fill="#3347C9"/>
+    <rect x="4" y="7" width="22" height="26" fill="#F9C9D7"/>
+    <path d="M4 14h22M4 21h22M4 28h22" stroke="#F4A7BE" stroke-width="2"/>
+    <rect x="0" y="33" width="30" height="7" rx="3" fill="#3347C9"/>
   </g>
-  <!-- sparkles -->
-  <path d="M392 96l6 14 14 6-14 6-6 14-6-14-14-6 14-6z" fill="#3347C9"/>
-  <path d="M120 60l4 9 9 4-9 4-4 9-4-9-9-4 9-4z" fill="#F5D76E"/>
-  <circle cx="420" cy="190" r="6" fill="#B9A6F0"/>
-  <circle cx="96" cy="200" r="5" fill="#3347C9"/>
+
+  <!-- sparkles + hearts -->
+  <path class="tw t1" d="M376 196l5 12 12 5-12 5-5 12-5-12-12-5 12-5z" fill="#3347C9"/>
+  <path class="tw t2" d="M118 120l3.5 8 8 3.5-8 3.5-3.5 8-3.5-8-8-3.5 8-3.5z" fill="#F08FAE"/>
+  <path class="tw t3" d="M330 300l3 7 7 3-7 3-3 7-3-7-7-3 7-3z" fill="#F5C842"/>
+  <path class="heart h1" d="M0 3C0 0 4-1 5 2 6-1 10 0 10 3c0 3-5 6-5 6S0 6 0 3z" fill="#F4A7BE" transform="translate(300 150)"/>
+  <path class="heart h2" d="M0 3C0 0 4-1 5 2 6-1 10 0 10 3c0 3-5 6-5 6S0 6 0 3z" fill="#F9C9D7" transform="translate(150 200)"/>
 </svg></div>
   </div>
 </section>
